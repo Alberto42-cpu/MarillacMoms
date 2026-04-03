@@ -8,551 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 
   <style>
-    /* ═══════════════════════════════════════════
-       DESIGN TOKENS
-       ═══════════════════════════════════════════ */
-    :root {
-      --blue-primary:   #01518F;
-      --blue-secondary: #005584;
-      --orange:         #f6871f;
-      --green:          #7fa442;
-      --gold:           #d4a72c;
-      --white:          #ffffff;
-      --dark-text:      #2d3748;
-      --gray-light:     #f7fafc;
-      --gray-body:      #4a5568;
-      --gray-label:     #718096;
-      --gray-border:    #e2e8f0;
-      --dark-bg:        #1a202c;
-
-      --font-head: 'Montserrat', -apple-system, sans-serif;
-      --font-body: 'Inter', -apple-system, sans-serif;
-
-      --header-h: 68px;
-      --container: 1100px;
-      --section-v: 80px;
-      --radius-card: 16px;
-    }
-
-    /* ═══════════════════════════════════════════
-       RESET
-       ═══════════════════════════════════════════ */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font-body);
-      color: var(--dark-text);
-      background: var(--white);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    img { max-width: 100%; height: auto; display: block; }
-    a { color: inherit; }
-
-    /* ═══════════════════════════════════════════
-       ACCESSIBILITY — SKIP LINK
-       ═══════════════════════════════════════════ */
-    .skip-link {
-      position: absolute;
-      top: -100%;
-      left: 16px;
-      z-index: 10000;
-      padding: 10px 20px;
-      background: var(--blue-primary);
-      color: var(--white);
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      border-radius: 0 0 8px 8px;
-      transition: top 0.2s ease;
-    }
-    .skip-link:focus { top: 0; }
-
-    /* ═══════════════════════════════════════════
-       FOCUS RINGS
-       ═══════════════════════════════════════════ */
-    :focus-visible {
-      outline: 3px solid var(--orange);
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
-
-    /* ═══════════════════════════════════════════
-       HEADER
-       ═══════════════════════════════════════════ */
-    #site-header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 300;
-      height: var(--header-h);
-      background: var(--blue-primary);
-      display: flex;
-      align-items: center;
-      padding: 0 32px;
-      gap: 20px;
-      transition: box-shadow 0.3s ease;
-    }
-    #site-header.scrolled {
-      box-shadow: 0 4px 28px rgba(0, 0, 0, 0.22);
-    }
-
-    /* Logo */
-    .header-logo {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-    .logo-mark {
-      width: 40px;
-      height: 40px;
-      flex-shrink: 0;
-    }
-    .header-org-name {
-      font-family: var(--font-head);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--white);
-      white-space: nowrap;
-      line-height: 1.2;
-    }
-
-    /* Desktop Nav */
-    .header-nav {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      margin-left: auto;
-    }
-    .nav-link {
-      font-family: var(--font-body);
-      font-size: 13.5px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.88);
-      text-decoration: none;
-      padding: 7px 13px;
-      border-radius: 6px;
-      white-space: nowrap;
-      transition: background 0.2s, color 0.2s;
-    }
-    .nav-link:hover {
-      background: rgba(255, 255, 255, 0.13);
-      color: var(--white);
-    }
-    .nav-donate {
-      font-family: var(--font-body);
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--white);
-      background: var(--orange);
-      text-decoration: none;
-      padding: 9px 22px;
-      border-radius: 100px;
-      margin-left: 10px;
-      white-space: nowrap;
-      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-    }
-    .nav-donate:hover {
-      background: #e0751a;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 18px rgba(246, 135, 31, 0.45);
-    }
-
-    /* Hamburger button */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      margin-left: auto;
-      width: 38px;
-      height: 38px;
-      padding: 6px;
-      background: none;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--white);
-      border-radius: 2px;
-      transition: transform 0.28s ease, opacity 0.2s ease;
-    }
-    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* Mobile Nav Panel */
-    .mobile-nav {
-      display: none;
-      position: fixed;
-      top: var(--header-h);
-      left: 0; right: 0;
-      z-index: 290;
-      background: var(--blue-primary);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 12px 24px 20px;
-      flex-direction: column;
-      gap: 2px;
-      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.2);
-    }
-    .mobile-nav.open { display: flex; }
-    .mobile-nav .nav-link {
-      font-size: 15px;
-      padding: 12px 14px;
-    }
-    .mobile-nav .nav-donate {
-      text-align: center;
-      margin-left: 0;
-      margin-top: 8px;
-      padding: 13px 22px;
-      font-size: 15px;
-    }
-
-    /* ═══════════════════════════════════════════
-       HERO
-       ═══════════════════════════════════════════ */
-    .hero {
-      min-height: 85vh;
-      background: linear-gradient(155deg, var(--blue-primary) 0%, var(--blue-secondary) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 130px 24px 100px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Dot grid texture */
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.075) 1px, transparent 1px);
-      background-size: 28px 28px;
-      pointer-events: none;
-    }
-    /* Soft radial glow center */
-    .hero::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 65% 55% at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 760px;
-      width: 100%;
-    }
-
-    /* Hero entrance animations — staggered */
-    .hero-label {
-      display: block;
-      font-family: var(--font-body);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.55);
-      margin-bottom: 22px;
-      opacity: 0;
-      animation: heroUp 0.6s ease-out 0.15s forwards;
-    }
-    .hero-headline {
-      font-family: var(--font-head);
-      font-size: clamp(42px, 6vw, 80px);
-      font-weight: 800;
-      color: var(--white);
-      letter-spacing: -0.02em;
-      line-height: 1.04;
-      margin-bottom: 22px;
-      opacity: 0;
-      animation: heroUp 0.6s ease-out 0.32s forwards;
-    }
-    .hero-sub {
-      font-family: var(--font-body);
-      font-size: clamp(16px, 1.8vw, 20px);
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.82);
-      line-height: 1.7;
-      max-width: 600px;
-      margin: 0 auto 28px;
-      opacity: 0;
-      animation: heroUp 0.6s ease-out 0.49s forwards;
-    }
-    .hero-accent {
-      width: 48px;
-      height: 3px;
-      background: var(--orange);
-      border-radius: 2px;
-      margin: 0 auto 24px;
-      opacity: 0;
-      animation: heroUp 0.6s ease-out 0.62s forwards;
-    }
-    .hero-ctas {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      opacity: 0;
-      animation: heroUp 0.6s ease-out 0.76s forwards;
-    }
-    .btn-hero-primary {
-      display: inline-block;
-      background: var(--white);
-      color: var(--blue-primary);
-      font-family: var(--font-head);
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 16px 36px;
-      border-radius: 100px;
-      will-change: transform;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
-    }
-    .btn-hero-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.2);
-    }
-    .hero-help-link {
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--white);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-thickness: 1px;
-      transition: opacity 0.2s;
-    }
-    .hero-help-link:hover { opacity: 0.75; }
-
-    @keyframes heroUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ═══════════════════════════════════════════
-       IMPACT STRIP
-       ═══════════════════════════════════════════ */
-    .impact-strip {
-      background: var(--white);
-      border-bottom: 1px solid var(--gray-border);
-      padding: 60px 24px;
-      text-align: center;
-    }
-    .impact-strip-headline {
-      font-family: var(--font-head);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--blue-primary);
-      letter-spacing: 0.02em;
-      margin-bottom: 44px;
-    }
-    .impact-stats {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 72px;
-      flex-wrap: wrap;
-    }
-    .stat-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-    }
-    .stat-number {
-      font-family: var(--font-head);
-      font-size: 36px;
-      font-weight: 800;
-      color: var(--blue-primary);
-      line-height: 1;
-    }
-    .stat-label {
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--gray-label);
-    }
-
-    /* ═══════════════════════════════════════════
-       CONTENT SECTIONS — SHARED
-       ═══════════════════════════════════════════ */
-    .content-section {
-      padding: var(--section-v) 24px;
-    }
-    .section-inner {
-      max-width: var(--container);
-      margin: 0 auto;
-    }
-    .section-label {
-      display: block;
-      font-family: var(--font-body);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--orange);
-      margin-bottom: 13px;
-    }
-    .section-headline {
-      font-family: var(--font-head);
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--dark-text);
-      line-height: 1.2;
-      margin-bottom: 20px;
-    }
-    .section-body {
-      font-family: var(--font-body);
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--gray-body);
-      line-height: 1.75;
-      max-width: 720px;
-    }
-    .link-orange {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--orange);
-      text-decoration: none;
-      margin-top: 22px;
-      transition: opacity 0.2s;
-    }
-    .link-orange:hover { opacity: 0.72; }
-    .link-blue {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--blue-primary);
-      text-decoration: none;
-      margin-top: 12px;
-      transition: opacity 0.2s;
-    }
-    .link-blue:hover { opacity: 0.72; }
-
-    /* Section backgrounds */
-    .bg-white     { background: var(--white); }
-    .bg-gray      { background: var(--gray-light); }
-
-    /* ═══════════════════════════════════════════
-       SECTION B — TWO COLUMN LAYOUT
-       ═══════════════════════════════════════════ */
-    .section-b-layout {
-      max-width: var(--container);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: start;
-    }
-    .section-b-text {
-      display: flex;
-      flex-direction: column;
-    }
-    .pull-quote {
-      border-left: 4px solid var(--orange);
-      background: var(--white);
-      padding: 24px 28px;
-      margin: 28px 0;
-      border-radius: 0 12px 12px 0;
-      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
-    }
-    .pull-quote p {
-      font-family: var(--font-head);
-      font-size: 20px;
-      font-weight: 600;
-      font-style: italic;
-      color: var(--blue-primary);
-      line-height: 1.45;
-    }
-    .hero-img-card {
-      border-radius: var(--radius-card);
-      overflow: hidden;
-      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
-      position: sticky;
-      top: calc(var(--header-h) + 20px);
-    }
-    .hero-img-card img {
-      width: 100%;
-      display: block;
-    }
-
-    /* ═══════════════════════════════════════════
-       SECTION C — CARDS
-       ═══════════════════════════════════════════ */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 44px;
-    }
-    .card {
-      background: var(--white);
-      border-radius: var(--radius-card);
-      padding: 32px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-      will-change: transform;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.1);
-    }
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      color: var(--blue-primary);
-      flex-shrink: 0;
-    }
-    .card-title {
-      font-family: var(--font-head);
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--dark-text);
-      line-height: 1.3;
-    }
-    .card-desc {
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--gray-body);
-      line-height: 1.65;
-      flex: 1;
-    }
-    .card-link {
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--orange);
-      text-decoration: none;
-      transition: opacity 0.2s;
-    }
-    .card-link:hover { opacity: 0.72; }
-
-    /* ═══════════════════════════════════════════
-       SECTION D — IMPACT PLACEHOLDER
-       ═══════════════════════════════════════════ */
+    /* Homepage-specific: impact placeholder (kept from original) */
     .impact-placeholder {
       background: var(--white);
       border: 2px dashed var(--gray-border);
@@ -567,400 +26,6 @@
       color: var(--gray-label);
       font-weight: 400;
     }
-
-    /* ═══════════════════════════════════════════
-       PRE-FOOTER CTA
-       ═══════════════════════════════════════════ */
-    .prefooter-cta {
-      background: var(--blue-primary);
-      padding: 80px 24px;
-      text-align: center;
-      border-bottom: 3px solid var(--green);
-    }
-    .prefooter-headline {
-      font-family: var(--font-head);
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.25;
-      margin-bottom: 16px;
-    }
-    .prefooter-sub {
-      font-family: var(--font-body);
-      font-size: 16px;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.82);
-      line-height: 1.7;
-      max-width: 600px;
-      margin: 0 auto 36px;
-    }
-    .btn-prefooter {
-      display: inline-block;
-      background: var(--white);
-      color: var(--blue-primary);
-      font-family: var(--font-head);
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 16px 36px;
-      border-radius: 100px;
-      will-change: transform;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
-    }
-    .btn-prefooter:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.2);
-    }
-
-    /* ═══════════════════════════════════════════
-       FOOTER
-       ═══════════════════════════════════════════ */
-    #site-footer {
-      background: var(--dark-bg);
-      padding: 64px 24px 0;
-    }
-    .footer-grid {
-      max-width: var(--container);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 48px;
-      padding-bottom: 48px;
-    }
-    .footer-logo-row {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      margin-bottom: 14px;
-    }
-    .footer-brand-name {
-      font-family: var(--font-head);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--white);
-    }
-    .footer-brand-desc {
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.48);
-      line-height: 1.65;
-    }
-    .footer-col-title {
-      font-family: var(--font-head);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-    .footer-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .footer-links a {
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.56);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: var(--white); }
-    .footer-contact-line {
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.56);
-      line-height: 1.6;
-      margin-bottom: 6px;
-    }
-    .footer-contact-line a {
-      color: rgba(255, 255, 255, 0.56);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-contact-line a:hover { color: var(--white); }
-
-    .footer-bottom {
-      max-width: var(--container);
-      margin: 0 auto;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 20px 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .footer-bottom-left {
-      font-family: var(--font-body);
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.32);
-    }
-    .footer-bottom-right {
-      font-family: var(--font-body);
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.25);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-bottom-right:hover { color: rgba(255, 255, 255, 0.5); }
-
-    /* ═══════════════════════════════════════════
-       FLOATING PORTAL BAR
-       ═══════════════════════════════════════════ */
-    .floating-footer {
-      position: fixed;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%) translateY(60px);
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 16px;
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(16px) saturate(180%);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow:
-        0 8px 32px rgba(31, 38, 135, 0.15),
-        0 2px 8px rgba(0, 0, 0, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.4);
-      will-change: transform, opacity;
-      opacity: 0;
-      animation: floatUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
-    }
-    /* Specular top-edge highlight */
-    .floating-footer::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 24px;
-      right: 24px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55) 50%, transparent);
-    }
-    @keyframes floatUp {
-      from { opacity: 0; transform: translateX(-50%) translateY(50px); }
-      to   { opacity: 1; transform: translateX(-50%) translateY(0); }
-    }
-
-    /* ═══════════════════════════════════════════
-       PORTAL BUTTONS
-       ═══════════════════════════════════════════ */
-    .portal-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 28px;
-      border-radius: 14px;
-      font-family: var(--font-head);
-      font-size: 13.5px;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-      position: relative;
-      overflow: hidden;
-      will-change: transform;
-      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-                  box-shadow 0.25s ease;
-    }
-    /* Shimmer sweep on hover */
-    .portal-btn::after {
-      content: '';
-      position: absolute;
-      top: 0; left: -100%;
-      width: 100%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.13), transparent);
-      transition: left 0.45s ease;
-    }
-    .portal-btn:hover::after  { left: 100%; }
-    .portal-btn:hover         { transform: translateY(-3px) scale(1.02); }
-    .portal-btn:active        { transform: translateY(0) scale(0.98); }
-
-    .portal-btn svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-    /* Short label — mobile only */
-    .btn-label-short { display: none; }
-
-    /* Admin — Primary Blue */
-    .portal-btn.admin {
-      background: linear-gradient(145deg, #01518F, #003d6b);
-      color: var(--white);
-      box-shadow: 0 4px 18px rgba(1, 81, 143, 0.4),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-    .portal-btn.admin:hover {
-      box-shadow: 0 8px 30px rgba(1, 81, 143, 0.55),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    /* Volunteer — Green */
-    .portal-btn.volunteer {
-      background: linear-gradient(145deg, #7fa442, #5d7a2e);
-      color: var(--white);
-      box-shadow: 0 4px 18px rgba(127, 164, 66, 0.4),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-    .portal-btn.volunteer:hover {
-      box-shadow: 0 8px 30px rgba(127, 164, 66, 0.55),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    /* Moms — Orange */
-    .portal-btn.moms {
-      background: linear-gradient(145deg, #f6871f, #d46a0a);
-      color: var(--white);
-      box-shadow: 0 4px 18px rgba(246, 135, 31, 0.4),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-    .portal-btn.moms:hover {
-      box-shadow: 0 8px 30px rgba(246, 135, 31, 0.55),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    /* Donate — Gold (dark text) */
-    .portal-btn.donate-portal {
-      background: linear-gradient(145deg, #d4a72c, #b08b18);
-      color: #1a1a0a;
-      box-shadow: 0 4px 18px rgba(212, 167, 44, 0.4),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-    .portal-btn.donate-portal:hover {
-      box-shadow: 0 8px 30px rgba(212, 167, 44, 0.55),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-
-    /* ═══════════════════════════════════════════
-       SCROLL-REVEAL ANIMATION
-       ═══════════════════════════════════════════ */
-    .animate-on-scroll {
-      opacity: 0;
-      transform: translateY(20px);
-      will-change: transform, opacity;
-      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-    }
-    .animate-on-scroll.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .delay-1 { transition-delay: 0.10s; }
-    .delay-2 { transition-delay: 0.20s; }
-    .delay-3 { transition-delay: 0.30s; }
-    .delay-4 { transition-delay: 0.40s; }
-    .delay-5 { transition-delay: 0.50s; }
-
-    /* ═══════════════════════════════════════════
-       PREFERS-REDUCED-MOTION
-       ═══════════════════════════════════════════ */
-    @media (prefers-reduced-motion: reduce) {
-      .animate-on-scroll {
-        opacity: 1;
-        transform: none;
-        transition: none;
-        will-change: auto;
-      }
-      .hero-label,
-      .hero-headline,
-      .hero-sub,
-      .hero-accent,
-      .hero-ctas {
-        opacity: 1;
-        animation: none;
-        transform: none;
-      }
-      .floating-footer {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0);
-        animation: none;
-        will-change: auto;
-      }
-      .portal-btn,
-      .btn-hero-primary,
-      .btn-prefooter {
-        will-change: auto;
-        transition: none;
-      }
-    }
-
-    /* ═══════════════════════════════════════════
-       RESPONSIVE
-       ═══════════════════════════════════════════ */
-
-    /* Tablet */
-    @media (max-width: 960px) {
-      .header-nav { display: none; }
-      .hamburger  { display: flex; }
-
-      .section-b-layout {
-        grid-template-columns: 1fr;
-        gap: 36px;
-      }
-      .hero-img-card { position: static; }
-
-      .cards-grid { grid-template-columns: 1fr; }
-
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-
-      .floating-footer { gap: 8px; padding: 8px 12px; }
-      .portal-btn { padding: 12px 20px; font-size: 12.5px; }
-    }
-
-    /* Mobile */
-    @media (max-width: 768px) {
-      :root { --section-v: 56px; }
-
-      #site-header { padding: 0 20px; }
-
-      .hero { padding: 108px 20px 72px; }
-
-      .impact-stats { gap: 36px; }
-
-      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-      .footer-bottom { flex-direction: column; text-align: center; gap: 8px; }
-
-      .prefooter-headline { font-size: 22px; }
-      .section-headline   { font-size: 26px; }
-
-      /* Floating footer — full width, icon + short label */
-      .floating-footer {
-        bottom: 16px;
-        width: calc(100% - 32px);
-        border-radius: 18px;
-        justify-content: space-between;
-        gap: 6px;
-        padding: 8px 8px;
-      }
-      .portal-btn {
-        flex: 1;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 5px;
-        padding: 11px 6px;
-        border-radius: 12px;
-        font-size: 10px;
-        white-space: normal;
-        text-align: center;
-      }
-      .btn-label-full  { display: none; }
-      .btn-label-short { display: block; }
-    }
-
-    /* Small mobile */
-    @media (max-width: 400px) {
-      .portal-btn { font-size: 9px; padding: 9px 4px; }
-    }
   </style>
 </head>
 <body>
@@ -973,7 +38,7 @@
      ══════════════════════════════════════════════════════════════ -->
 <header id="site-header" role="banner">
 
-  <a href="/" class="header-logo" aria-label="St. Vincent de Paul Georgia — Home">
+  <a href="/" class="header-logo" aria-label="Marillac Moms — Home">
     <!-- SVdP logo mark: circular, white on blue -->
     <svg class="logo-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SVdP logo">
       <circle cx="20" cy="20" r="19" fill="white"/>
@@ -987,11 +52,11 @@
 
   <!-- Desktop navigation -->
   <nav class="header-nav" aria-label="Main navigation">
-    <a href="#get-help"      class="nav-link">How to Get Help</a>
-    <a href="#why-matters"   class="nav-link">Why It Matters</a>
-    <a href="#get-involved"  class="nav-link">How You Can Help</a>
-    <a href="#impact"        class="nav-link">See the Impact</a>
-    <a href="#donate"        class="nav-donate">Donate</a>
+    <a href="/get-help.html"         class="nav-link">How to Get Help</a>
+    <a href="/why-it-matters.html"   class="nav-link">Why It Matters</a>
+    <a href="/how-you-can-help.html" class="nav-link">How You Can Help</a>
+    <a href="/see-the-impact.html"   class="nav-link">See the Impact</a>
+    <a href="/donate.html"           class="nav-donate">Donate</a>
   </nav>
 
   <!-- Hamburger (mobile) -->
@@ -1004,11 +69,11 @@
 
 <!-- Mobile navigation panel -->
 <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-  <a href="#get-help"     class="nav-link">How to Get Help</a>
-  <a href="#why-matters"  class="nav-link">Why It Matters</a>
-  <a href="#get-involved" class="nav-link">How You Can Help</a>
-  <a href="#impact"       class="nav-link">See the Impact</a>
-  <a href="#donate"       class="nav-donate">Donate</a>
+  <a href="/get-help.html"         class="nav-link">How to Get Help</a>
+  <a href="/why-it-matters.html"   class="nav-link">Why It Matters</a>
+  <a href="/how-you-can-help.html" class="nav-link">How You Can Help</a>
+  <a href="/see-the-impact.html"   class="nav-link">See the Impact</a>
+  <a href="/donate.html"           class="nav-donate">Donate</a>
 </nav>
 
 
@@ -1024,8 +89,8 @@
       <p class="hero-sub">Safe housing and compassionate support for pregnant mothers and children facing homelessness.</p>
       <div class="hero-accent" aria-hidden="true"></div>
       <div class="hero-ctas">
-        <a href="#get-involved" class="btn-hero-primary">Learn How You Can Help</a>
-        <a href="#get-help"     class="hero-help-link">Pregnant and Need Help Now?</a>
+        <a href="/how-you-can-help.html" class="btn-hero-primary">Learn How You Can Help</a>
+        <a href="/get-help.html" class="hero-help-link">Pregnant and Need Help Now?</a>
       </div>
     </div>
   </section>
@@ -1068,8 +133,8 @@
         Marillac Moms provides safe housing for pregnant mothers who do not have a stable place to live. While in the program, mothers receive mentoring and practical support as they prepare for their baby and work toward greater stability for themselves and their children.
       </p>
       <div class="animate-on-scroll delay-3">
-        <a href="#" class="link-orange">Learn More About Marillac Moms →</a><br>
-        <a href="#" class="link-blue">Find immediate help and resources →</a>
+        <a href="/get-help.html" class="link-orange">Learn More About Marillac Moms &rarr;</a><br>
+        <a href="/moms.html" class="link-blue">Find immediate help and resources &rarr;</a>
       </div>
     </div>
   </section>
@@ -1085,13 +150,13 @@
       <div class="section-b-text">
         <span class="section-label animate-on-scroll">Our Mission</span>
         <h2 class="section-headline animate-on-scroll delay-1" id="section-b-h">
-          More Than Housing — A Safe Beginning for the Future
+          More Than Housing &mdash; A Safe Beginning for the Future
         </h2>
         <p class="section-body animate-on-scroll delay-2">
-          Pregnant women and single mothers are facing increasing challenges as housing costs rise, wages fall behind, and affordable childcare and healthcare remain difficult to access. For mothers experiencing homelessness during pregnancy, the future can feel uncertain and overwhelming. Marillac Moms was created to respond to this reality — offering safe transitional housing that helps mothers regain stability and begin rebuilding their lives.
+          Pregnant women and single mothers are facing increasing challenges as housing costs rise, wages fall behind, and affordable childcare and healthcare remain difficult to access. For mothers experiencing homelessness during pregnancy, the future can feel uncertain and overwhelming. Marillac Moms was created to respond to this reality &mdash; offering safe transitional housing that helps mothers regain stability and begin rebuilding their lives.
         </p>
         <div class="pull-quote animate-on-scroll delay-3">
-          <p>"Because a safe beginning can change the course of a child's life."</p>
+          <p>&ldquo;Because a safe beginning can change the course of a child&rsquo;s life.&rdquo;</p>
         </div>
         <p class="section-body animate-on-scroll delay-4">
           Inspired by St. Louise de Marillac, the program takes a relationship-based approach, walking alongside mothers with encouragement, practical help, and deep respect for their dignity.
@@ -1135,7 +200,7 @@
           </svg>
           <h3 class="card-title">Give to Create a Safe Beginning</h3>
           <p class="card-desc">Help provide safe housing, stability, and support for pregnant mothers and their children facing homelessness.</p>
-          <a href="#donate" class="card-link">Donate Now →</a>
+          <a href="/donate.html" class="card-link">Donate Now &rarr;</a>
         </article>
 
         <!-- Card 2: Parish -->
@@ -1149,7 +214,7 @@
           </svg>
           <h3 class="card-title">Bring Marillac Moms to Your Parish</h3>
           <p class="card-desc">Learn how your parish, Conference, or community can help provide safe housing and support.</p>
-          <a href="#" class="card-link">Learn More →</a>
+          <a href="/parish.html" class="card-link">Learn More &rarr;</a>
         </article>
 
         <!-- Card 3: Volunteer -->
@@ -1163,7 +228,7 @@
           </svg>
           <h3 class="card-title">Volunteer Your Time</h3>
           <p class="card-desc">Offer mentoring, encouragement, or practical support to mothers building a new beginning.</p>
-          <a href="#" class="card-link">Get Involved →</a>
+          <a href="/volunteer.html" class="card-link">Get Involved &rarr;</a>
         </article>
 
       </div>
@@ -1181,10 +246,10 @@
         See the Impact in Action
       </h2>
       <p class="section-body animate-on-scroll delay-2">
-        Behind every safe beginning is a community that chose to show up. See how Marillac Moms is making a difference — and how others are helping make it possible.
+        Behind every safe beginning is a community that chose to show up. See how Marillac Moms is making a difference &mdash; and how others are helping make it possible.
       </p>
       <div class="impact-placeholder animate-on-scroll delay-3">
-        <p>Stories coming soon — real impact, real families, real hope.</p>
+        <p>Stories coming soon &mdash; real impact, real families, real hope.</p>
       </div>
     </div>
   </section>
@@ -1193,12 +258,12 @@
   <!-- ════════════════════════════════════════════════════════════
        PRE-FOOTER CTA
        ════════════════════════════════════════════════════════════ -->
-  <div class="prefooter-cta" id="donate" role="region" aria-label="Donation call to action">
+  <div class="prefooter-cta" role="region" aria-label="Donation call to action">
     <h2 class="prefooter-headline animate-on-scroll">Give Today. Help Create a Safe Beginning.</h2>
     <p class="prefooter-sub animate-on-scroll delay-1">
-      Your generosity helps mothers move from crisis toward independence — and helps children start life in safety and hope.
+      Your generosity helps mothers move from crisis toward independence &mdash; and helps children start life in safety and hope.
     </p>
-    <a href="#" class="btn-prefooter animate-on-scroll delay-2">Donate Now</a>
+    <a href="/donate.html" class="btn-prefooter animate-on-scroll delay-2">Donate Now</a>
   </div>
 
 </main><!-- /main -->
@@ -1224,7 +289,7 @@
       </div>
       <p class="footer-brand-desc">
         A Program of St. Vincent de Paul Georgia<br><br>
-        Providing safe housing and personal, compassionate support for pregnant mothers and children facing homelessness — rooted in faith and dignity.
+        Providing safe housing and personal, compassionate support for pregnant mothers and children facing homelessness &mdash; rooted in faith and dignity.
       </p>
     </div>
 
@@ -1232,11 +297,11 @@
     <div>
       <h3 class="footer-col-title">Quick Links</h3>
       <ul class="footer-links">
-        <li><a href="#get-help">How to Get Help</a></li>
-        <li><a href="#why-matters">Why It Matters</a></li>
-        <li><a href="#get-involved">How You Can Help</a></li>
-        <li><a href="#donate">Donate</a></li>
-        <li><a href="#">Contact</a></li>
+        <li><a href="/get-help.html">How to Get Help</a></li>
+        <li><a href="/why-it-matters.html">Why It Matters</a></li>
+        <li><a href="/how-you-can-help.html">How You Can Help</a></li>
+        <li><a href="/see-the-impact.html">See the Impact</a></li>
+        <li><a href="/donate.html">Donate</a></li>
       </ul>
     </div>
 
@@ -1256,7 +321,7 @@
 
   <div class="footer-bottom">
     <p class="footer-bottom-left">
-      © 2026 Marillac Moms &nbsp;|&nbsp; A Program of St. Vincent de Paul Georgia &nbsp;&nbsp;·&nbsp;&nbsp; Feed. Clothe. House. Heal.
+      &copy; 2026 Marillac Moms &nbsp;|&nbsp; A Program of St. Vincent de Paul Georgia &nbsp;&nbsp;&middot;&nbsp;&nbsp; Feed. Clothe. House. Heal.
     </p>
     <a href="https://www.perplexity.ai/computer"
        class="footer-bottom-right"
@@ -1270,7 +335,7 @@
      ════════════════════════════════════════════════════════════ -->
 <nav class="floating-footer" aria-label="Portal navigation">
 
-  <a href="#" class="portal-btn admin" aria-label="Admin Portal">
+  <a href="/admin.html" class="portal-btn admin" aria-label="Admin Portal">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="3"  y="3"  width="7" height="7" rx="1.5"/>
@@ -1282,7 +347,7 @@
     <span class="btn-label-short">Admin</span>
   </a>
 
-  <a href="#" class="portal-btn volunteer" aria-label="Volunteer Portal">
+  <a href="/volunteer.html" class="portal-btn volunteer" aria-label="Volunteer Portal">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
@@ -1294,7 +359,7 @@
     <span class="btn-label-short">Volunteer</span>
   </a>
 
-  <a href="#" class="portal-btn moms" aria-label="Moms Portal">
+  <a href="/moms.html" class="portal-btn moms" aria-label="Moms Portal">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
@@ -1303,7 +368,7 @@
     <span class="btn-label-short">Moms</span>
   </a>
 
-  <a href="#donate" class="portal-btn donate-portal" aria-label="Give to Create a Safe Beginning">
+  <a href="/donate.html" class="portal-btn donate-portal" aria-label="Give to Create a Safe Beginning">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <line x1="12" y1="1" x2="12" y2="23"/>
@@ -1323,26 +388,25 @@
 (function () {
   'use strict';
 
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ── 1. Sticky header shadow ──────────────────────────── */
-  const header = document.getElementById('site-header');
+  var header = document.getElementById('site-header');
   window.addEventListener('scroll', function () {
     header.classList.toggle('scrolled', window.scrollY > 48);
   }, { passive: true });
 
   /* ── 2. Hamburger menu ────────────────────────────────── */
-  const hamburger = document.getElementById('hamburger-btn');
-  const mobileNav = document.getElementById('mobile-nav');
+  var hamburger = document.getElementById('hamburger-btn');
+  var mobileNav = document.getElementById('mobile-nav');
 
   hamburger.addEventListener('click', function () {
-    const isOpen = mobileNav.classList.toggle('open');
+    var isOpen = mobileNav.classList.toggle('open');
     hamburger.classList.toggle('open', isOpen);
     hamburger.setAttribute('aria-expanded', String(isOpen));
     hamburger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
   });
 
-  // Close mobile nav on link click
   mobileNav.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', function () {
       mobileNav.classList.remove('open');
@@ -1352,7 +416,6 @@
     });
   });
 
-  // Close mobile nav when clicking outside
   document.addEventListener('click', function (e) {
     if (!mobileNav.contains(e.target) && !hamburger.contains(e.target)) {
       mobileNav.classList.remove('open');
@@ -1366,7 +429,6 @@
   var scrollEls = document.querySelectorAll('.animate-on-scroll');
 
   if (prefersReduced) {
-    // Reduced motion: show everything immediately, remove will-change
     scrollEls.forEach(function (el) {
       el.classList.add('visible');
       el.style.willChange = 'auto';
@@ -1377,7 +439,6 @@
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
           scrollObserver.unobserve(entry.target);
-          // Remove will-change once transition completes
           entry.target.addEventListener('transitionend', function () {
             entry.target.style.willChange = 'auto';
           }, { once: true });
@@ -1426,7 +487,6 @@
   }
 
   if (prefersReduced) {
-    // Reduced motion: show final values immediately
     countEls.forEach(function (el) {
       el.textContent = el.dataset.target + (el.dataset.suffix || '');
     });
@@ -1456,9 +516,7 @@
   /* ── 6. Remove will-change on card hover end ──────────── */
   document.querySelectorAll('.card').forEach(function (card) {
     card.addEventListener('mouseleave', function () {
-      // After transition, reset will-change to free GPU layer
       card.addEventListener('transitionend', function () {
-        // Only reset if card is not currently being hovered
         if (!card.matches(':hover')) {
           card.style.willChange = 'auto';
         }
@@ -1474,5 +532,3 @@
 
 </body>
 </html>
-
-
