@@ -25,7 +25,7 @@
 
   --header-h: 68px;
   --container: 1100px;
-  --section-v: 80px;
+  --section-v: 92px;
   --radius-card: 16px;
 }
 
@@ -260,8 +260,9 @@ a { color: inherit; }
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.75);
   margin-bottom: 22px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.2);
   opacity: 0;
   animation: heroUp 0.6s ease-out 0.15s forwards;
 }
@@ -273,6 +274,7 @@ a { color: inherit; }
   letter-spacing: -0.02em;
   line-height: 1.04;
   margin-bottom: 22px;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
   opacity: 0;
   animation: heroUp 0.6s ease-out 0.32s forwards;
 }
@@ -284,6 +286,7 @@ a { color: inherit; }
   line-height: 1.7;
   max-width: 600px;
   margin: 0 auto 28px;
+  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.25);
   opacity: 0;
   animation: heroUp 0.6s ease-out 0.49s forwards;
 }
@@ -365,15 +368,74 @@ a { color: inherit; }
 .hero-gold {
   background: linear-gradient(155deg, var(--gold) 0%, #b08b18 100%);
 }
-.hero-gold .hero-headline { color: #1a1a0a; }
-.hero-gold .hero-sub { color: rgba(26, 26, 10, 0.75); }
-.hero-gold .hero-label { color: rgba(26, 26, 10, 0.5); }
-.hero-gold .hero-accent { background: var(--blue-primary); }
+.hero-gold .hero-headline { color: var(--white); }
+.hero-gold .hero-sub { color: rgba(255, 255, 255, 0.85); }
+.hero-gold .hero-label { color: rgba(255, 255, 255, 0.7); }
+.hero-gold .hero-accent { background: var(--white); }
 .hero-gold .btn-hero-primary {
-  background: var(--blue-primary);
-  color: var(--white);
+  background: var(--white);
+  color: var(--gold);
 }
-.hero-gold .hero-help-link { color: #1a1a0a; }
+.hero-gold .hero-help-link { color: var(--white); }
+
+/* ═══════════════════════════════════════════
+   HERO — BACKGROUND IMAGES
+   ═══════════════════════════════════════════ */
+
+.hero-bg-home {
+  background: linear-gradient(155deg, rgba(1, 81, 143, 0.75) 0%, rgba(0, 85, 132, 0.85) 100%),
+              url('/images/hero-mother-baby-sunlit-room.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.hero-bg-gethelp {
+  background: linear-gradient(155deg, rgba(1, 81, 143, 0.72) 0%, rgba(0, 85, 132, 0.82) 100%),
+              url('/images/hero-mom-newborn-tender.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.hero-bg-why {
+  background: linear-gradient(155deg, rgba(1, 81, 143, 0.70) 0%, rgba(0, 85, 132, 0.82) 100%),
+              url('/images/hero-mother-child-sunset-wide.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.hero-bg-help {
+  background: linear-gradient(155deg, rgba(1, 81, 143, 0.72) 0%, rgba(0, 85, 132, 0.82) 100%),
+              url('/images/hero-family-volunteering.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.hero-bg-impact {
+  background: linear-gradient(155deg, rgba(1, 81, 143, 0.72) 0%, rgba(0, 85, 132, 0.82) 100%),
+              url('/images/hero-mother-toddler-walking.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.hero-bg-moms {
+  background: linear-gradient(155deg, rgba(246, 135, 31, 0.72) 0%, rgba(212, 106, 10, 0.82) 100%),
+              url('/images/hero-mother-cradles-baby.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.hero-bg-volunteer {
+  background: linear-gradient(155deg, rgba(127, 164, 66, 0.70) 0%, rgba(93, 122, 46, 0.80) 100%),
+              url('/images/hero-women-mentoring.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.hero-bg-donate {
+  background: linear-gradient(155deg, rgba(212, 167, 44, 0.70) 0%, rgba(176, 139, 24, 0.80) 100%),
+              url('/images/hero-volunteering-donations.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.hero-bg-parish {
+  background: linear-gradient(155deg, rgba(1, 81, 143, 0.70) 0%, rgba(0, 85, 132, 0.82) 100%),
+              url('/images/hero-congregation-worship.jpg');
+  background-size: cover;
+  background-position: center;
+}
 
 /* ═══════════════════════════════════════════
    IMPACT STRIP
@@ -405,9 +467,18 @@ a { color: inherit; }
   align-items: center;
   gap: 7px;
 }
+.stat-item::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--orange);
+  margin: 0 auto 10px;
+}
 .stat-number {
   font-family: var(--font-head);
-  font-size: 36px;
+  font-size: 46px;
   font-weight: 800;
   color: var(--blue-primary);
   line-height: 1;
@@ -800,9 +871,10 @@ a { color: inherit; }
    STORIES PLACEHOLDER (dignified)
    ═══════════════════════════════════════════ */
 .stories-coming {
-  background: var(--white);
-  border-radius: var(--radius-card);
-  padding: 64px 32px;
+  background: #fefcf5;
+  border-left: 4px solid var(--orange);
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  padding: 72px 40px;
   text-align: center;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
   margin-top: 44px;
