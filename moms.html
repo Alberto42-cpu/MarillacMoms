@@ -77,6 +77,10 @@
     </div>
   </section>
 
+  <div class="photo-band band-warm" aria-hidden="true">
+    <img src="/images/hero-mother-newborn-home.jpg" alt="" loading="lazy">
+  </div>
+
 
   <!-- AM I ELIGIBLE -->
   <section class="content-section bg-warm" aria-labelledby="eligible-h">
@@ -109,8 +113,9 @@
         <li>Financial participation based on income</li>
       </ul>
 
-      <div class="callout animate-on-scroll delay-4">
-        <p>The program combines support with accountability as you work toward a stronger future for yourself and your children.</p>
+      <div class="inline-stat stat-orange animate-on-scroll delay-4">
+        <span class="stat-big" data-target="12" data-suffix="-15">0</span>
+        <p class="stat-context">months of support, mentoring, and a safe home for you and your children.</p>
       </div>
     </div>
   </section>
@@ -211,6 +216,12 @@
   if (prefersReduced) { scrollEls.forEach(function (el) { el.classList.add('visible'); el.style.willChange = 'auto'; }); }
   else { var obs = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); entry.target.addEventListener('transitionend', function () { entry.target.style.willChange = 'auto'; }, { once: true }); } }); }, { threshold: 0.15 }); scrollEls.forEach(function (el) { obs.observe(el); }); }
   var ff = document.querySelector('.floating-footer'); if (ff) { ff.addEventListener('animationend', function () { ff.style.willChange = 'auto'; }, { once: true }); }
+  var statEls = document.querySelectorAll('.stat-big[data-target]');
+  if (statEls.length && !prefersReduced) {
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    var so = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { var el = entry.target; var target = parseInt(el.dataset.target, 10); var suffix = el.dataset.suffix || ''; var prefix = el.dataset.prefix || ''; var d = 1200; var s = null; function tick(ts) { if (!s) s = ts; var p = Math.min((ts - s) / d, 1); el.textContent = prefix + Math.round(easeOut(p) * target) + suffix; if (p < 1) requestAnimationFrame(tick); } requestAnimationFrame(tick); so.unobserve(el); } }); }, { threshold: 0.5 });
+    statEls.forEach(function (el) { so.observe(el); });
+  } else { statEls.forEach(function (el) { el.textContent = (el.dataset.prefix || '') + el.dataset.target + (el.dataset.suffix || ''); }); }
 }());
 </script>
 

@@ -71,7 +71,7 @@
           <h3 class="card-title">Case Manager / Parish Volunteer Coordinator</h3>
           <p class="card-desc">Coordinates team efforts and serves as the primary liaison between volunteers, Mom, and SVdP Georgia.</p>
         </article>
-        <article class="card" role="listitem">
+        <article class="card card-filled card-green" role="listitem">
           <h3 class="card-title">Mentor Team</h3>
           <p class="card-desc">Builds consistent, supportive relationships with Mom through regular visits, encouragement, and accompaniment.</p>
         </article>
@@ -79,7 +79,7 @@
           <h3 class="card-title">Budget &amp; Job Coach</h3>
           <p class="card-desc">Helps Mom develop financial literacy, create a budget, and navigate employment or education opportunities.</p>
         </article>
-        <article class="card" role="listitem">
+        <article class="card card-filled card-green" role="listitem">
           <h3 class="card-title">Apartment Inspector</h3>
           <p class="card-desc">Conducts periodic apartment checks to ensure safe, clean living conditions and identifies maintenance needs.</p>
         </article>
@@ -87,13 +87,17 @@
           <h3 class="card-title">Walking With Moms Liaison</h3>
           <p class="card-desc">Connects the Marillac Moms effort with broader parish Walking with Moms in Need initiatives.</p>
         </article>
-        <article class="card" role="listitem">
+        <article class="card card-filled card-green" role="listitem">
           <h3 class="card-title">Tutor / Education Support</h3>
           <p class="card-desc">Supports Mom&rsquo;s children with homework, reading, and educational enrichment activities.</p>
         </article>
       </div>
     </div>
   </section>
+
+  <div class="photo-band" aria-hidden="true">
+    <img src="/images/hero-community-volunteers.jpg" alt="" loading="lazy">
+  </div>
 
 
   <!-- WHAT TO EXPECT -->
@@ -109,6 +113,10 @@
         <li>Team-based service &mdash; you are not alone</li>
         <li>SVdP Georgia provides ongoing support and coaching</li>
       </ul>
+      <div class="inline-stat stat-green animate-on-scroll delay-3">
+        <span class="stat-big" data-target="6" data-suffix="">0</span>
+        <p class="stat-context">core team roles that make this program work. Some need skills, others just need heart.</p>
+      </div>
     </div>
   </section>
 
@@ -273,6 +281,12 @@
       answer.style.maxHeight = isOpen ? answer.scrollHeight + 'px' : '0';
     });
   });
+  var statEls = document.querySelectorAll('.stat-big[data-target]');
+  if (statEls.length && !prefersReduced) {
+    function easeOut2(t) { return 1 - Math.pow(1 - t, 3); }
+    var so = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { var el = entry.target; var target = parseInt(el.dataset.target, 10); var suffix = el.dataset.suffix || ''; var prefix = el.dataset.prefix || ''; var d = 1200; var s = null; function tick(ts) { if (!s) s = ts; var p = Math.min((ts - s) / d, 1); el.textContent = prefix + Math.round(easeOut2(p) * target) + suffix; if (p < 1) requestAnimationFrame(tick); } requestAnimationFrame(tick); so.unobserve(el); } }); }, { threshold: 0.5 });
+    statEls.forEach(function (el) { so.observe(el); });
+  } else { statEls.forEach(function (el) { el.textContent = (el.dataset.prefix || '') + el.dataset.target + (el.dataset.suffix || ''); }); }
 }());
 </script>
 

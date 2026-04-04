@@ -67,6 +67,10 @@
       <p class="section-body animate-on-scroll delay-2">
         A safe place to live can change everything for a pregnant mother. Through Marillac Moms, women facing housing instability receive more than shelter. They gain stability, support, and a path forward for themselves and their children. Your gift meets a mother at a critical moment &mdash; and helps her build a stronger future.
       </p>
+      <div class="inline-stat animate-on-scroll delay-3">
+        <span class="stat-big" data-target="40" data-prefix="$" data-suffix="K">0</span>
+        <p class="stat-context">annual cost to house and support one family. Your gift makes that possible.</p>
+      </div>
     </div>
   </section>
 
@@ -101,6 +105,10 @@
       </ul>
     </div>
   </section>
+
+  <div class="photo-band band-warm" aria-hidden="true">
+    <img src="/images/hero-mother-embraces-newborn.jpg" alt="" loading="lazy">
+  </div>
 
 
   <!-- IMPACT SO FAR -->
@@ -212,6 +220,12 @@
   if (prefersReduced) { countEls.forEach(function (el) { el.textContent = el.dataset.target + (el.dataset.suffix || ''); }); }
   else if (countEls.length) { var co = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { runCounters(); co.disconnect(); } }); }, { threshold: 0.5 }); co.observe(countEls[0].closest('.impact-stats') || countEls[0]); }
   var ff = document.querySelector('.floating-footer'); if (ff) { ff.addEventListener('animationend', function () { ff.style.willChange = 'auto'; }, { once: true }); }
+  /* Inline stat counter */
+  var statBigEls = document.querySelectorAll('.stat-big[data-target]');
+  if (statBigEls.length && !prefersReduced) {
+    var so2 = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { var el = entry.target; var target = parseInt(el.dataset.target, 10); var suffix = el.dataset.suffix || ''; var prefix = el.dataset.prefix || ''; var d = 1200; var s = null; function tick(ts) { if (!s) s = ts; var p = Math.min((ts - s) / d, 1); el.textContent = prefix + Math.round(easeOut(p) * target) + suffix; if (p < 1) requestAnimationFrame(tick); } requestAnimationFrame(tick); so2.unobserve(el); } }); }, { threshold: 0.5 });
+    statBigEls.forEach(function (el) { so2.observe(el); });
+  } else { statBigEls.forEach(function (el) { el.textContent = (el.dataset.prefix || '') + el.dataset.target + (el.dataset.suffix || ''); }); }
 }());
 </script>
 

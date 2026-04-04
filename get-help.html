@@ -84,7 +84,7 @@
 
       <div class="cards-grid cards-grid-4 animate-on-scroll delay-3" role="list">
 
-        <article class="card" role="listitem">
+        <article class="card card-filled" role="listitem">
           <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 43V19L24 8l18 11v24H6z"/>
             <rect x="18" y="28" width="12" height="15" rx="2"/>
@@ -102,7 +102,7 @@
           <p class="card-desc">Case management, mentoring, and life skills guidance to help mothers grow in confidence and capability.</p>
         </article>
 
-        <article class="card" role="listitem">
+        <article class="card card-filled" role="listitem">
           <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="6" y="10" width="36" height="28" rx="3"/>
             <line x1="6" y1="20" x2="42" y2="20"/>
@@ -123,6 +123,10 @@
       </div>
     </div>
   </section>
+
+  <div class="photo-band band-warm" aria-hidden="true">
+    <img src="/images/nursery-crib-welcoming.jpg" alt="" loading="lazy">
+  </div>
 
 
   <!-- ════════════════════════════════════════════════════════════
@@ -151,18 +155,24 @@
        PROGRAM EXPECTATIONS
        ════════════════════════════════════════════════════════════ -->
   <section class="content-section bg-warm" aria-labelledby="expect-h">
-    <div class="section-inner">
-      <span class="section-label animate-on-scroll">What to Expect</span>
-      <h2 class="section-headline animate-on-scroll delay-1" id="expect-h">Program Expectations</h2>
-      <p class="section-body animate-on-scroll delay-2">Marillac Moms combines support with accountability. The program is designed to help mothers build the skills and habits they need for long-term independence &mdash; with encouragement every step of the way.</p>
-
-      <ul class="info-list check animate-on-scroll delay-3">
-        <li>Work or attend school</li>
-        <li>Contribute fees based on income</li>
-        <li>Meet weekly with mentors</li>
-        <li>Set and pursue family goals</li>
-        <li>Goal: self-sufficiency within 12&ndash;15 months</li>
-      </ul>
+    <div class="zigzag zigzag-reverse" style="padding: 0 24px;">
+      <div>
+        <span class="section-label animate-on-scroll">What to Expect</span>
+        <h2 class="section-headline animate-on-scroll delay-1" id="expect-h">Program Expectations</h2>
+        <p class="section-body animate-on-scroll delay-2">Marillac Moms combines support with accountability &mdash; helping mothers build the skills and habits they need for long-term independence.</p>
+        <ul class="info-list check animate-on-scroll delay-3">
+          <li>Work or attend school</li>
+          <li>Contribute fees based on income</li>
+          <li>Meet weekly with mentors</li>
+          <li>Set and pursue family goals</li>
+        </ul>
+      </div>
+      <div class="zigzag-visual visual-warm animate-on-scroll delay-2">
+        <div class="inline-stat stat-orange" style="margin: 0; border-left: none; background: none;">
+          <span class="stat-big" data-target="12" data-suffix="-15">0</span>
+          <p class="stat-context">months from crisis to stability and independence.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -318,6 +328,13 @@
     card.addEventListener('mouseleave', function () { card.addEventListener('transitionend', function () { if (!card.matches(':hover')) card.style.willChange = 'auto'; }, { once: true }); });
     card.addEventListener('mouseenter', function () { card.style.willChange = 'transform'; });
   });
+  /* Inline stat counter */
+  var statEls = document.querySelectorAll('.stat-big[data-target]');
+  if (statEls.length && !prefersReduced) {
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    var so = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { var el = entry.target; var target = parseInt(el.dataset.target, 10); var suffix = el.dataset.suffix || ''; var prefix = el.dataset.prefix || ''; var d = 1200; var s = null; function tick(ts) { if (!s) s = ts; var p = Math.min((ts - s) / d, 1); el.textContent = prefix + Math.round(easeOut(p) * target) + suffix; if (p < 1) requestAnimationFrame(tick); } requestAnimationFrame(tick); so.unobserve(el); } }); }, { threshold: 0.5 });
+    statEls.forEach(function (el) { so.observe(el); });
+  } else { statEls.forEach(function (el) { el.textContent = (el.dataset.prefix || '') + el.dataset.target + (el.dataset.suffix || ''); }); }
 }());
 </script>
 

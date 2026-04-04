@@ -70,8 +70,16 @@
       <div class="callout animate-on-scroll delay-3">
         <p>When housing is unstable, families face impossible decisions. When housing is secure, hope becomes possible.</p>
       </div>
+      <div class="inline-stat animate-on-scroll delay-4">
+        <span class="stat-big" data-target="75" data-suffix="+">0</span>
+        <p class="stat-context">mothers on the waiting list right now. The need is real and growing.</p>
+      </div>
     </div>
   </section>
+
+  <div class="photo-band band-warm" aria-hidden="true">
+    <img src="/images/hero-mother-child-holding.jpg" alt="" loading="lazy">
+  </div>
 
 
   <!-- THE APPROACH -->
@@ -100,19 +108,26 @@
 
   <!-- WHAT SUCCESS LOOKS LIKE -->
   <section class="content-section bg-white" aria-labelledby="success-h">
-    <div class="section-inner">
-      <span class="section-label animate-on-scroll">Outcomes</span>
-      <h2 class="section-headline animate-on-scroll delay-1" id="success-h">What Success Looks Like</h2>
-      <p class="section-body animate-on-scroll delay-2">By the end of the program, many mothers are able to:</p>
-
-      <ul class="info-list check animate-on-scroll delay-3">
-        <li>Maintain stable employment or continue education</li>
-        <li>Manage a household budget with confidence</li>
-        <li>Reduce or resolve outstanding debt</li>
-        <li>Secure childcare and transportation</li>
-        <li>Transition into independent, affordable housing</li>
-        <li>Create a safer, more stable future for their children</li>
-      </ul>
+    <div class="zigzag">
+      <div>
+        <span class="section-label animate-on-scroll">Outcomes</span>
+        <h2 class="section-headline animate-on-scroll delay-1" id="success-h">What Success Looks Like</h2>
+        <p class="section-body animate-on-scroll delay-2">By the end of the program, many mothers are able to:</p>
+        <ul class="info-list check animate-on-scroll delay-3">
+          <li>Maintain stable employment or continue education</li>
+          <li>Manage a household budget with confidence</li>
+          <li>Reduce or resolve outstanding debt</li>
+          <li>Secure childcare and transportation</li>
+          <li>Transition into independent, affordable housing</li>
+          <li>Create a safer, more stable future for their children</li>
+        </ul>
+      </div>
+      <div class="zigzag-visual animate-on-scroll delay-2">
+        <svg viewBox="0 0 120 120" width="100" height="100" fill="none" stroke="var(--blue-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.4;">
+          <circle cx="60" cy="60" r="50"/>
+          <path d="M38 62l16 16 28-36"/>
+        </svg>
+      </div>
     </div>
   </section>
 
@@ -196,6 +211,12 @@
   else { var obs = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); entry.target.addEventListener('transitionend', function () { entry.target.style.willChange = 'auto'; }, { once: true }); } }); }, { threshold: 0.15 }); scrollEls.forEach(function (el) { obs.observe(el); }); }
   var ff = document.querySelector('.floating-footer'); if (ff) { ff.addEventListener('animationend', function () { ff.style.willChange = 'auto'; }, { once: true }); }
   document.querySelectorAll('.card').forEach(function (c) { c.addEventListener('mouseleave', function () { c.addEventListener('transitionend', function () { if (!c.matches(':hover')) c.style.willChange = 'auto'; }, { once: true }); }); c.addEventListener('mouseenter', function () { c.style.willChange = 'transform'; }); });
+  var statEls = document.querySelectorAll('.stat-big[data-target]');
+  if (statEls.length && !prefersReduced) {
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    var so = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { var el = entry.target; var target = parseInt(el.dataset.target, 10); var suffix = el.dataset.suffix || ''; var prefix = el.dataset.prefix || ''; var d = 1200; var s = null; function tick(ts) { if (!s) s = ts; var p = Math.min((ts - s) / d, 1); el.textContent = prefix + Math.round(easeOut(p) * target) + suffix; if (p < 1) requestAnimationFrame(tick); } requestAnimationFrame(tick); so.unobserve(el); } }); }, { threshold: 0.5 });
+    statEls.forEach(function (el) { so.observe(el); });
+  } else { statEls.forEach(function (el) { el.textContent = (el.dataset.prefix || '') + el.dataset.target + (el.dataset.suffix || ''); }); }
 }());
 </script>
 

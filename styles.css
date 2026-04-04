@@ -442,7 +442,7 @@ a { color: inherit; }
   background-position: center;
 }
 .hero-bg-donate {
-  background: linear-gradient(to right, rgba(212, 167, 44, 0.78) 0%, rgba(212, 167, 44, 0.58) 60%, rgba(176, 139, 24, 0.48) 100%),
+  background: linear-gradient(to right, rgba(180, 130, 20, 0.82) 0%, rgba(180, 130, 20, 0.72) 60%, rgba(180, 130, 20, 0.62) 100%),
               url('/images/hero-volunteering-donations.jpg');
   background-size: cover;
   background-position: center;
@@ -1255,6 +1255,166 @@ a { color: inherit; }
 .portal-btn.donate-portal:hover {
   box-shadow: 0 8px 30px rgba(212, 167, 44, 0.55),
               inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* ═══════════════════════════════════════════
+   PHOTO BANDS
+   ═══════════════════════════════════════════ */
+.photo-band {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  position: relative;
+}
+.photo-band img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.photo-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(1, 81, 143, 0.15) 0%, rgba(1, 81, 143, 0.05) 100%);
+  pointer-events: none;
+}
+.photo-band.band-warm::after {
+  background: linear-gradient(135deg, rgba(246, 135, 31, 0.1) 0%, rgba(246, 135, 31, 0.03) 100%);
+}
+
+/* ═══════════════════════════════════════════
+   INLINE STATS
+   ═══════════════════════════════════════════ */
+.inline-stat {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 40px 0;
+  padding: 28px 32px;
+  background: linear-gradient(135deg, #f0f6fc 0%, #e8f0f8 100%);
+  border-radius: 16px;
+  border-left: 4px solid var(--blue-primary);
+}
+.inline-stat .stat-big {
+  font-family: var(--font-head);
+  font-size: clamp(48px, 6vw, 72px);
+  font-weight: 800;
+  color: var(--blue-primary);
+  line-height: 1;
+  white-space: nowrap;
+}
+.inline-stat .stat-context {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--gray-body);
+  line-height: 1.6;
+}
+.inline-stat.stat-orange {
+  background: linear-gradient(135deg, #fef5ec 0%, #fef0e0 100%);
+  border-left-color: var(--orange);
+}
+.inline-stat.stat-orange .stat-big { color: var(--orange); }
+.inline-stat.stat-green {
+  background: linear-gradient(135deg, #f2f7ee 0%, #eaf3e2 100%);
+  border-left-color: var(--green);
+}
+.inline-stat.stat-green .stat-big { color: var(--green); }
+
+@media (max-width: 768px) {
+  .inline-stat {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   FILLED CARD VARIANTS
+   ═══════════════════════════════════════════ */
+.card-filled {
+  background: var(--blue-primary);
+  color: var(--white);
+  border-top: none;
+}
+.card-filled .card-title { color: var(--white); }
+.card-filled .card-desc { color: rgba(255, 255, 255, 0.85); }
+.card-filled .card-icon { color: var(--white); }
+.card-filled .card-link { color: var(--orange); }
+.card-filled.card-orange { background: var(--orange); }
+.card-filled.card-green { background: var(--green); }
+.card-filled.card-warm {
+  background: linear-gradient(135deg, #fef9f0 0%, #fef5e8 100%);
+  color: var(--dark-text);
+  border-top: none;
+}
+.card-filled.card-warm .card-title { color: var(--dark-text); }
+.card-filled.card-warm .card-desc { color: var(--gray-body); }
+.card-filled.card-warm .card-icon { color: var(--orange); }
+.card-filled:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.15), 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ═══════════════════════════════════════════
+   ZIGZAG LAYOUTS
+   ═══════════════════════════════════════════ */
+.zigzag {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+.zigzag.zigzag-reverse {
+  direction: rtl;
+}
+.zigzag.zigzag-reverse > * {
+  direction: ltr;
+}
+.zigzag-visual {
+  background: linear-gradient(135deg, #f0f6fc 0%, #e0ecf5 100%);
+  border-radius: 20px;
+  padding: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+}
+.zigzag-visual.visual-warm {
+  background: linear-gradient(135deg, #fef9f0 0%, #fdf0dc 100%);
+}
+.zigzag-visual.visual-green {
+  background: linear-gradient(135deg, #f2f7ee 0%, #e6f0dc 100%);
+}
+@media (max-width: 768px) {
+  .zigzag {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .zigzag.zigzag-reverse { direction: ltr; }
+}
+
+/* ═══════════════════════════════════════════
+   BACKGROUND TEXTURE (subtle dot grid)
+   ═══════════════════════════════════════════ */
+.bg-blue-light,
+.bg-warm,
+.bg-green-light {
+  position: relative;
+}
+.bg-blue-light::before,
+.bg-warm::before,
+.bg-green-light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
 }
 
 /* ═══════════════════════════════════════════

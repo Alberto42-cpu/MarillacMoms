@@ -115,6 +115,10 @@
     </div>
   </section>
 
+  <div class="photo-band" aria-hidden="true">
+    <img src="/images/hero-family-volunteering.jpg" alt="" loading="lazy">
+  </div>
+
 
   <!-- EMOTIONAL BREAK -->
   <section class="emotional-break break-blue-dark" role="region" aria-label="Key message">
@@ -164,7 +168,11 @@
       <p class="section-body animate-on-scroll delay-2">
         The annual cost per family is approximately $40,000. Mom&rsquo;s participation and community donations typically offset about $10,000, leaving a net funding need of approximately $30,000 per year.
       </p>
-      <div class="callout animate-on-scroll delay-3">
+      <div class="inline-stat animate-on-scroll delay-3">
+        <span class="stat-big" data-target="6" data-suffix="-10">0</span>
+        <p class="stat-context">weeks to launch. SVdP Georgia walks with you every step of the way.</p>
+      </div>
+      <div class="callout animate-on-scroll delay-4">
         <p>If a parish has manpower but not funding, St. Vincent de Paul Georgia can help. The most important thing is the willingness to serve.</p>
       </div>
     </div>
@@ -249,6 +257,12 @@
   if (prefersReduced) { scrollEls.forEach(function (el) { el.classList.add('visible'); el.style.willChange = 'auto'; }); }
   else { var obs = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); entry.target.addEventListener('transitionend', function () { entry.target.style.willChange = 'auto'; }, { once: true }); } }); }, { threshold: 0.15 }); scrollEls.forEach(function (el) { obs.observe(el); }); }
   var ff = document.querySelector('.floating-footer'); if (ff) { ff.addEventListener('animationend', function () { ff.style.willChange = 'auto'; }, { once: true }); }
+  var statEls = document.querySelectorAll('.stat-big[data-target]');
+  if (statEls.length && !prefersReduced) {
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    var so = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { var el = entry.target; var target = parseInt(el.dataset.target, 10); var suffix = el.dataset.suffix || ''; var prefix = el.dataset.prefix || ''; var d = 1200; var s = null; function tick(ts) { if (!s) s = ts; var p = Math.min((ts - s) / d, 1); el.textContent = prefix + Math.round(easeOut(p) * target) + suffix; if (p < 1) requestAnimationFrame(tick); } requestAnimationFrame(tick); so.unobserve(el); } }); }, { threshold: 0.5 });
+    statEls.forEach(function (el) { so.observe(el); });
+  } else { statEls.forEach(function (el) { el.textContent = (el.dataset.prefix || '') + el.dataset.target + (el.dataset.suffix || ''); }); }
 }());
 </script>
 
